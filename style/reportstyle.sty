@@ -13,6 +13,7 @@
 \RequirePackage[english, vietnamese]{babel} % vietnamese là ngôn ngữ chính (đặt cuối)
 \RequirePackage{csquotes}
 \DeclareQuoteAlias[american]{english}{vietnamese}
+\addto\captionsvietnamese{\renewcommand{\listfigurename}{Danh mục hình}\renewcommand{\listtablename}{Danh mục bảng}}
 \tracinglostchars=3
 \setmainfont{Times New Roman}         % font hệ thống Windows; quy cách nộp bài
 \setsansfont{Arial}
@@ -64,8 +65,8 @@
 \setcounter{tocdepth}{2}
 \RedeclareSectionCommand[tocentryformat=\bfseries, tocpagenumberformat=\bfseries]{chapter}
 \renewcommand*{\chapterformat}{\MakeUppercase{\chapapp}~\thechapter}
-\renewcommand{\addchaptertocentry}[2]{%
-  \Ifstr{#1}{}{\addtocentrydefault{chapter}{}{#2}}{\addtocentrydefault{chapter}{}{\chapapp~#1.~#2}}}
+\renewcommand{\addchaptertocentry}[2]{% mục lục in hoa giống tiêu đề chương
+  \Ifstr{#1}{}{\addtocentrydefault{chapter}{}{\MakeUppercase{#2}}}{\addtocentrydefault{chapter}{}{\MakeUppercase{\chapapp~#1.~#2}}}}
 
 % ---------- Số trang: giữa, phía trên đầu trang (bmths-43) ----------
 \RequirePackage{scrlayer-scrpage}
