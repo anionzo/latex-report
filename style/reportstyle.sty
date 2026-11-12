@@ -64,7 +64,7 @@
 \renewcommand*{\subsubsectionformat}{\thesubsubsection.\enskip}
 \setcounter{secnumdepth}{4} % tối đa 4 chữ số, vd. 4.1.2.1
 \setcounter{tocdepth}{2}
-\RedeclareSectionCommand[tocentryformat=\bfseries, tocpagenumberformat=\bfseries]{chapter}
+\RedeclareSectionCommand[tocentryformat=\bfseries, tocpagenumberformat=\bfseries, tocbeforeskip=3pt]{chapter} % mục lục: các dòng chương không cách quá xa
 \renewcommand*{\chapterformat}{\MakeUppercase{\chapapp}~\thechapter}
 \renewcommand{\addchaptertocentry}[2]{% mục lục in hoa giống tiêu đề chương
   \Ifstr{#1}{}{\addtocentrydefault{chapter}{}{\MakeUppercase{#2}}}{\addtocentrydefault{chapter}{}{\MakeUppercase{\chapapp~#1.~#2}}}}
