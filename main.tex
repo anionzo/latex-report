@@ -1,0 +1,46 @@
+% Báo cáo / khoá luận / đề án theo hướng dẫn HUIT (bmths-43). Build: .\build.ps1 -> build\main.pdf
+% Quy cách đã cài trong style/reportstyle.sty: Times New Roman 13, giãn dòng 1.5,
+% lề 3 / 3 / 3.5 / 2 cm, số trang giữa phía trên, IEEE theo thứ tự trích dẫn.
+\documentclass[fontsize=13pt, oneside, open=any, numbers=noenddot, listof=totoc, DIV=12]{scrreprt} % lề thật do geometry đặt
+\usepackage{reportstyle}
+\addbibresource{refs.bib}
+
+% ---------- Thông tin bìa ----------
+\khoa{}                                  % để trống với đề án; khoá luận ghi: KHOA CÔNG NGHỆ THÔNG TIN
+\tacgia{Nguyễn Văn An}
+\detai{Tên đề tài viết ở đây, có thể dài hai đến ba dòng}
+\loaibaocao{ĐỀ ÁN THẠC SĨ}               % hoặc: KHÓA LUẬN TỐT NGHIỆP, BÁO CÁO THỰC TẬP, ĐỒ ÁN MÔN HỌC...
+\thongtin{Ngành: Công nghệ thông tin\\Mã số: 8480201\\Người hướng dẫn: TS. Nguyễn Văn B}
+\noinam{THÀNH PHỐ HỒ CHÍ MINH, NĂM 2026}
+
+\begin{document}
+% ---------- Bìa ----------
+\biachinh
+\phubia
+
+% ---------- Phần đầu: số trang La Mã ----------
+\pagenumbering{roman}
+\input{frontmatter/trang-hoi-dong}    % đề án/luận văn thạc sĩ; báo cáo thường thì bỏ dòng này
+\input{frontmatter/nhiem-vu}          % đề án/luận văn thạc sĩ; báo cáo thường thì bỏ dòng này
+\input{frontmatter/loi-cam-on}
+\input{frontmatter/tom-tat}
+\input{frontmatter/loi-cam-doan}
+\tableofcontents
+\input{frontmatter/viet-tat}
+\listoffigures
+\listoftables
+
+% ---------- Nội dung: số trang Ả Rập từ Mở đầu ----------
+\cleardoublepage\pagenumbering{arabic}
+\input{chapters/00-mo-dau}
+\input{chapters/01-tong-quan}
+\input{chapters/02-co-so-ly-thuyet}
+\input{chapters/03-ket-qua}
+\input{chapters/99-ket-luan}
+
+% ---------- Phần cuối ----------
+\input{frontmatter/cong-trinh}        % danh mục công trình công bố (nếu có)
+\printbibliography[heading=bibintoc]
+\appendix
+\input{chapters/a-phu-luc}
+\end{document}

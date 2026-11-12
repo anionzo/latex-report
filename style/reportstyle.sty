@@ -1,0 +1,161 @@
+% reportstyle.sty — báo cáo / khoá luận / đề án theo hướng dẫn HUIT bmths-43 (hướng dẫn thực hiện đề án thạc sĩ):
+% Times New Roman 13, giãn dòng 1.5 lines, lề trên 3cm, dưới 3cm, trái 3.5cm, phải 2cm, A4 một mặt,
+% số trang ở giữa phía trên, tiểu mục tối đa 4 cấp, hình/bảng/phương trình đánh số theo chương,
+% đầu đề bảng phía trên, đầu đề hình phía dưới, tài liệu tham khảo IEEE theo thứ tự trích dẫn.
+% Bìa theo mẫu bìa khoá luận HUIT (bộ nhận diện, QĐ 131/QĐ-DCT 11/01/2024): Arial đậm, chữ vàng #FFC000,
+% khung hoa văn vàng, biểu tượng vàng; bản PDF đặt trên nền xanh HUIT như bìa cứng.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{reportstyle}[2026/11/12 Bao cao HUIT]
+
+% ---------- Ngôn ngữ, font ----------
+\RequirePackage{fontspec}
+\RequirePackage{minted} % trước csquotes (fvextra yêu cầu)
+\RequirePackage[english, vietnamese]{babel} % vietnamese là ngôn ngữ chính (đặt cuối)
+\RequirePackage{csquotes}
+\DeclareQuoteAlias[american]{english}{vietnamese}
+\tracinglostchars=3
+\setmainfont{Times New Roman}         % font hệ thống Windows; quy cách nộp bài
+\setsansfont{Arial}
+\newfontfamily\coverfont{Arial}[BoldFont=* Bold]
+\setmonofont{SourceCodePro}[Extension=.otf, UprightFont=*-Regular, BoldFont=*-Semibold,
+  ItalicFont=*-RegularIt, Scale=MatchLowercase]
+\RequirePackage{amsmath}
+\RequirePackage{unicode-math}
+\setmathfont{STIXTwoMath-Regular.otf}  % hợp với Times
+\RequirePackage[protrusion=true, expansion=false]{microtype}
+\setlength{\emergencystretch}{3em}
+\hbadness=4000
+\raggedbottom
+
+% ---------- Màu (HUIT) ----------
+\RequirePackage{xcolor}
+\definecolor{ink}{HTML}{034EA2}        % xanh chủ đạo
+\definecolor{huitblue2}{HTML}{2073B7}
+\definecolor{accent}{HTML}{ED1C24}
+\definecolor{covergold}{HTML}{FFC000}  % màu chữ bìa trong mẫu của trường
+\definecolor{coverbg}{HTML}{023A7A}    % nền bìa: xanh HUIT đậm như bìa cứng
+\definecolor{paper}{HTML}{F2F5FA}
+\definecolor{muted}{HTML}{555555}
+
+% ---------- Trang, giãn dòng ----------
+\RequirePackage[a4paper, top=3cm, bottom=3cm, left=3.5cm, right=2cm, headsep=0.8cm]{geometry}
+\RequirePackage{setspace}
+\onehalfspacing
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{6pt}
+
+% ---------- Tiêu đề chương, mục (kiểu văn bản học thuật VN) ----------
+% CHƯƠNG 1 / TÊN CHƯƠNG: in hoa, đậm, căn giữa, 14pt. Mục 1.1. đậm; 1.1.1. đậm nghiêng.
+\setkomafont{disposition}{\rmfamily\bfseries\color{black}}
+\setkomafont{chapter}{\fontsize{14}{20}\selectfont}
+\setkomafont{section}{\fontsize{13}{18}\selectfont}
+\setkomafont{subsection}{\fontsize{13}{18}\selectfont\itshape}
+\setkomafont{subsubsection}{\fontsize{13}{18}\selectfont\itshape\mdseries}
+\RedeclareSectionCommand[beforeskip=0pt, afterskip=18pt]{chapter}
+\RedeclareSectionCommand[beforeskip=-12pt, afterskip=6pt]{section}
+\RedeclareSectionCommand[beforeskip=-10pt, afterskip=4pt]{subsection}
+\renewcommand*{\chapterformat}{\MakeUppercase{\chapapp}~\thechapter}
+\renewcommand*{\chapterlinesformat}[3]{%
+  \centering\Ifstr{#2}{}{}{#2\par\nobreak\vspace{6pt}}\MakeUppercase{#3}\par}
+\renewcommand*{\sectionformat}{\thesection.\enskip}
+\renewcommand*{\subsectionformat}{\thesubsection.\enskip}
+\renewcommand*{\subsubsectionformat}{\thesubsubsection.\enskip}
+\setcounter{secnumdepth}{4} % tối đa 4 chữ số, vd. 4.1.2.1
+\setcounter{tocdepth}{2}
+\RedeclareSectionCommand[tocentryformat=\bfseries, tocpagenumberformat=\bfseries]{chapter}
+\renewcommand*{\chapterformat}{\MakeUppercase{\chapapp}~\thechapter}
+\renewcommand{\addchaptertocentry}[2]{%
+  \Ifstr{#1}{}{\addtocentrydefault{chapter}{}{#2}}{\addtocentrydefault{chapter}{}{\chapapp~#1.~#2}}}
+
+% ---------- Số trang: giữa, phía trên đầu trang (bmths-43) ----------
+\RequirePackage{scrlayer-scrpage}
+\clearpairofpagestyles
+\chead*{\pagemark}
+\pagestyle{scrheadings}
+
+% ---------- Hình, bảng: "Hình 1.1." dưới hình, "Bảng 1.1." trên bảng ----------
+\RequirePackage{graphicx}
+\graphicspath{{figures/}}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}} % cột chữ căn trái, không giãn khoảng
+\RequirePackage{tikz}
+\usetikzlibrary{positioning, arrows.meta}
+\setkomafont{caption}{\normalfont\fontsize{12}{15}\selectfont}
+\setkomafont{captionlabel}{\bfseries}
+\renewcommand*{\captionformat}{.\enskip}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+\setcapindent{0pt}
+
+% ---------- Danh sách, code ----------
+\RequirePackage{enumitem}
+\setlist{itemsep=0pt, topsep=4pt, parsep=2pt}
+\setlist[itemize,1]{label=--}
+\setlist[itemize,2]{label=+}
+\setminted{style=friendly, fontsize=\small, linenos, numbersep=8pt, breaklines, bgcolor=paper,
+  xleftmargin=1.6em, autogobble, baselinestretch=1}
+
+% ---------- Tài liệu tham khảo, liên kết ----------
+\RequirePackage[backend=biber, style=ieee]{biblatex}
+\DeclareLanguageMapping{vietnamese}{english}
+\DefineBibliographyStrings{vietnamese}{references={Tài liệu tham khảo}, bibliography={Tài liệu tham khảo}}
+\RequirePackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=ink, pdfdisplaydoctitle=true}
+\RequirePackage{bookmark}
+
+% ---------- Thông tin bìa ----------
+\newcommand{\bc@set}[2]{\expandafter\def\csname bc@#1\endcsname{#2}}
+\newcommand{\bc@get}[1]{\csname bc@#1\endcsname}
+\newcommand{\boquan}[1]{\bc@set{boquan}{#1}}            % BỘ CÔNG THƯƠNG
+\newcommand{\truong}[1]{\bc@set{truong}{#1}}
+\newcommand{\khoa}[1]{\bc@set{khoa}{#1}}
+\newcommand{\tacgia}[1]{\bc@set{tacgia}{#1}}            % có thể nhiều dòng: A \\ B
+\newcommand{\detai}[1]{\bc@set{detai}{#1}}
+\newcommand{\loaibaocao}[1]{\bc@set{loaibaocao}{#1}}    % KHÓA LUẬN TỐT NGHIỆP, BÁO CÁO THỰC TẬP...
+\newcommand{\thongtin}[1]{\bc@set{thongtin}{#1}}        % ngành, khoá, mssv, người hướng dẫn
+\newcommand{\noinam}[1]{\bc@set{noinam}{#1}}            % TP. HỒ CHÍ MINH – 2026
+\boquan{BỘ CÔNG THƯƠNG}
+\truong{TRƯỜNG ĐẠI HỌC CÔNG THƯƠNG\\THÀNH PHỐ HỒ CHÍ MINH}
+\khoa{}
+
+% Nội dung bìa dùng chung cho bìa chính (#1 = màu chữ) và phụ bìa
+\newcommand{\bc@noidung}[2]{%
+  \coverfont\bfseries\color{#1}\singlespacing\centering
+  {\fontsize{14}{18}\selectfont\bc@get{boquan}\par\bc@get{truong}\par\Ifstr{\bc@get{khoa}}{}{}{\bc@get{khoa}\par}}
+  \vspace{4pt}{\fontsize{14}{18}\selectfont **********\par}
+  \vspace{0.9cm}\includegraphics[width=3.4cm]{#2}\par
+  \vspace{1.1cm}{\fontsize{16}{21}\selectfont\MakeUppercase{\bc@get{tacgia}}\par}
+  \vspace{1.6cm}{\fontsize{20}{27}\selectfont\MakeUppercase{\bc@get{detai}}\par}
+  \vspace{1.6cm}{\fontsize{16}{21}\selectfont\MakeUppercase{\bc@get{loaibaocao}}\par}
+  \vspace{1cm}{\fontsize{14}{20}\selectfont
+    \begin{minipage}{0.62\linewidth}\raggedright\bc@get{thongtin}\end{minipage}\par}
+  \vfill{\fontsize{14}{18}\selectfont\bc@get{noinam}\par}}
+
+% Bìa chính: nền xanh HUIT, khung hoa văn vàng và chữ vàng theo mẫu của trường
+\newcommand{\biachinh}{%
+  \begin{titlepage}
+  \newgeometry{top=3.2cm, bottom=3cm, left=2.8cm, right=2.8cm}
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[coverbg] (current page.south west) rectangle (current page.north east);
+    \node[inner sep=0] at (current page.center)
+      {\includegraphics[width=\paperwidth, height=\paperheight]{bia-khung-vang}};
+  \end{tikzpicture}%
+  \bc@noidung{covergold}{logo-huit-vang}
+  \end{titlepage}\restoregeometry}
+
+% Phụ bìa: cùng nội dung, nền trắng, chữ xanh HUIT, logo màu
+\newcommand{\phubia}{%
+  \begin{titlepage}
+  \newgeometry{top=3.2cm, bottom=3cm, left=2.8cm, right=2.8cm}
+  \bc@noidung{ink}{logo-huit-emblem}
+  \end{titlepage}\restoregeometry}
+
+% Trang có tiêu đề không đánh số chương nhưng vào mục lục
+\newcommand{\trangdau}[1]{\addchap{#1}}
+
+% Trang nhận xét: dòng kẻ để giảng viên viết tay
+\newcommand{\dongke}[1]{{\color{black!35}\foreach \i in {1,...,#1}{\par\vspace{0.62cm}\noindent\leaders\hbox{.}\hfill\kern0pt}}\par}
+
+\endinput
