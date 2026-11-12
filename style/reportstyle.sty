@@ -150,10 +150,8 @@
     & \textbf{\bc@get{nhd}}
   \end{tabular*}\par}\vspace{0.3cm}}
 
-% Bìa phụ (bìa lót) theo mẫu 2.7: nền trắng, khung viền, chữ đen
-\newcommand{\phubia}{%
-  \begin{titlepage}
-  \newgeometry{top=2.1cm, bottom=2.3cm, left=3.3cm, right=2.6cm}
+% Khung trắng: viền đôi xanh HUIT, hoa văn hình thoi
+\newcommand{\bc@khungtrang}{%
   \begin{tikzpicture}[remember picture, overlay]
     % viền đôi xanh HUIT: nét đậm ngoài, nét mảnh trong, hoa văn hình thoi ở bốn góc và giữa cạnh
     \coordinate (A) at ([xshift=2.6cm, yshift=1.5cm]current page.south west);
@@ -167,6 +165,13 @@
     \foreach \p in {($(A)!0.5!(A|-B)$), ($(B)!0.5!(B|-A)$), ($(A)!0.5!(B|-A)$), ($(B)!0.5!(A|-B)$)} {
       \draw[ink, line width=0.8pt, fill=white] \p ++(-2.2mm,0) -- ++(2.2mm,2.2mm) -- ++(2.2mm,-2.2mm) -- ++(-2.2mm,-2.2mm) -- cycle;}
   \end{tikzpicture}%
+}
+
+% Bìa phụ (bìa lót) theo mẫu 2.7: nền trắng, khung viền, chữ đen
+\newcommand{\phubia}{%
+  \begin{titlepage}
+  \newgeometry{top=2.1cm, bottom=2.3cm, left=3.3cm, right=2.6cm}
+  \bc@khungtrang
   \bc@noidung{black}{logo-huit-emblem}{\rmfamily}{\bc@kyduyet}
   \end{titlepage}\restoregeometry}
 
@@ -182,16 +187,18 @@
 % ĐỀ ÁN THẠC SĨ + (ngành; mã số), nơi và năm. Không có các dòng mã học viên, người hướng dẫn.
 \newcommand{\nganhmaso}[1]{\bc@set{nganhmaso}{#1}}   % vd: Ngành: Công nghệ thông tin; Mã số: 8480201
 \nganhmaso{}
-\newcommand{\bc@noidungxanh}{%
-  \coverfont\bfseries\color{covergold}\singlespacing\centering
+% Dòng dưới ĐỀ ÁN THẠC SĨ: bìa chính in ngành; mã số, bìa lót trắng in khối \thongtin
+\newcommand{\bc@dongduoi}{\vspace{4pt}{\fontsize{13}{18}\selectfont\mdseries\bc@get{nganhmaso}\par}}
+\newcommand{\bc@noidungxanh}[3][covergold]{% #1 màu chữ, #2 logo, #3 phông
+  #3\color{#1}\singlespacing\centering
   \vspace*{-0.9cm}%
   {\fontsize{14}{19}\selectfont\bc@get{boquan}\par\bc@get{truong}\par}
   \vspace{2pt}\rule{4.5cm}{0.6pt}\par
-  \vspace{0.6cm}\includegraphics[width=3.9cm]{logo-huit-vang}\par
+  \vspace{0.6cm}\includegraphics[width=3.9cm]{#2}\par
   \vspace{1cm}{\fontsize{15}{20}\selectfont\MakeUppercase{\bc@get{tacgia}}\par}
   \vfill{\fontsize{17}{25}\selectfont\MakeUppercase{\bc@get{detai}}\par}
   \vfill{\fontsize{18}{24}\selectfont\MakeUppercase{\bc@get{loaibaocao}}\par}
-  \vspace{4pt}{\fontsize{13}{18}\selectfont\mdseries\bc@get{nganhmaso}\par}
+  \bc@dongduoi
   \vfill\vfill{\fontsize{14}{19}\selectfont\bc@get{noinam}\par}}
 % Cột gáy ở mép trái bìa chính (mẫu 2.7): họ tên, ĐỀ ÁN THẠC SĨ (ngành), NĂM; chữ chạy dọc.
 \newcommand{\gaybia}[2]{\bc@set{gaynganh}{#1}\bc@set{gaynam}{#2}}   % \gaybia{Công nghệ thông tin}{2026}
@@ -214,9 +221,21 @@
         \node[anchor=east] at ([xshift=2.35cm, yshift=2.4cm]current page.south west) {NĂM \bc@get{gaynam}};
       \end{scope}}
   \end{tikzpicture}%
-  \bc@noidungxanh
+  \bc@noidungxanh{logo-huit-vang}{\coverfont\bfseries}
   \end{titlepage}\restoregeometry}
 
+% Bìa lót theo mẫu 2.7 (cùng nội dung bìa chính): nền trắng, chữ đen Times, logo màu, khung hoa văn của bìa chính
+\newcommand{\bialot}{%
+  \begin{titlepage}
+  \newgeometry{top=1.9cm, bottom=2.4cm, left=2.8cm, right=2.8cm}
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[inner sep=0] at (current page.center)
+      {\includegraphics[width=\paperwidth, height=\paperheight]{bia-khung-vang}};
+  \end{tikzpicture}%
+  \renewcommand{\bc@dongduoi}{\vspace{0.5cm}{\fontsize{14}{20}\selectfont\mdseries
+    \begin{tabular}{@{}l@{}}\bc@get{thongtin}\end{tabular}\par}}%
+  \bc@noidungxanh[black]{logo-huit-emblem}{\rmfamily\bfseries}
+  \end{titlepage}\restoregeometry}
 % Bìa lót xanh: giống bìa chính (nền xanh, khung và chữ vàng) nhưng không có cột gáy
 \newcommand{\bialotxanh}{%
   \begin{titlepage}
@@ -226,7 +245,7 @@
     \node[inner sep=0] at (current page.center)
       {\includegraphics[width=\paperwidth, height=\paperheight]{bia-khung-vang}};
   \end{tikzpicture}%
-  \bc@noidungxanh
+  \bc@noidungxanh{logo-huit-vang}{\coverfont\bfseries}
   \end{titlepage}\restoregeometry}
 % Gáy sách (mẫu 2.7 bmths-43, cột chữ dọc bên trái bìa): họ tên tác giả, ĐỀ ÁN THẠC SĨ (ngành), năm.
 % #1 = ngành, #2 = năm, #3 = bề rộng gáy. Dùng trong bia-in.tex cho tiệm in, không đưa vào bản nộp PDF.
