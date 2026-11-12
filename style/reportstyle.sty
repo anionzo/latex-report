@@ -178,6 +178,21 @@
   \end{titlepage}\restoregeometry}
 
 % Bìa chính: bìa cứng chữ nhũ, nền xanh HUIT, khung hoa văn và chữ vàng (nội dung theo mẫu 2.7)
+% Nội dung bìa xanh theo đúng mẫu 2.7 bmths-43: bộ, trường, logo, họ tên, tên đề tài,
+% ĐỀ ÁN THẠC SĨ + (ngành; mã số), nơi và năm. Không có các dòng mã học viên, người hướng dẫn.
+\newcommand{\nganhmaso}[1]{\bc@set{nganhmaso}{#1}}   % vd: Ngành: Công nghệ thông tin; Mã số: 8480201
+\nganhmaso{}
+\newcommand{\bc@noidungxanh}{%
+  \coverfont\bfseries\color{covergold}\singlespacing\centering
+  \vspace*{-0.9cm}%
+  {\fontsize{14}{19}\selectfont\bc@get{boquan}\par\bc@get{truong}\par}
+  \vspace{2pt}\rule{4.5cm}{0.6pt}\par
+  \vspace{0.6cm}\includegraphics[width=3.9cm]{logo-huit-vang}\par
+  \vspace{1cm}{\fontsize{15}{20}\selectfont\MakeUppercase{\bc@get{tacgia}}\par}
+  \vfill{\fontsize{17}{25}\selectfont\MakeUppercase{\bc@get{detai}}\par}
+  \vfill{\fontsize{18}{24}\selectfont\MakeUppercase{\bc@get{loaibaocao}}\par}
+  \vspace{4pt}{\fontsize{13}{18}\selectfont\mdseries\bc@get{nganhmaso}\par}
+  \vfill\vfill{\fontsize{14}{19}\selectfont\bc@get{noinam}\par}}
 % Cột gáy ở mép trái bìa chính (mẫu 2.7): họ tên, ĐỀ ÁN THẠC SĨ (ngành), NĂM; chữ chạy dọc.
 \newcommand{\gaybia}[2]{\bc@set{gaynganh}{#1}\bc@set{gaynam}{#2}}   % \gaybia{Công nghệ thông tin}{2026}
 \gaybia{}{}
@@ -199,9 +214,20 @@
         \node[anchor=east] at ([xshift=2.35cm, yshift=2.4cm]current page.south west) {NĂM \bc@get{gaynam}};
       \end{scope}}
   \end{tikzpicture}%
-  \bc@noidung{covergold}{logo-huit-vang}{\coverfont\bfseries}{}
+  \bc@noidungxanh
   \end{titlepage}\restoregeometry}
 
+% Bìa lót xanh: giống bìa chính (nền xanh, khung và chữ vàng) nhưng không có cột gáy
+\newcommand{\bialotxanh}{%
+  \begin{titlepage}
+  \newgeometry{top=1.9cm, bottom=2.4cm, left=2.8cm, right=2.8cm}
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[coverbg] (current page.south west) rectangle (current page.north east);
+    \node[inner sep=0] at (current page.center)
+      {\includegraphics[width=\paperwidth, height=\paperheight]{bia-khung-vang}};
+  \end{tikzpicture}%
+  \bc@noidungxanh
+  \end{titlepage}\restoregeometry}
 % Gáy sách (mẫu 2.7 bmths-43, cột chữ dọc bên trái bìa): họ tên tác giả, ĐỀ ÁN THẠC SĨ (ngành), năm.
 % #1 = ngành, #2 = năm, #3 = bề rộng gáy. Dùng trong bia-in.tex cho tiệm in, không đưa vào bản nộp PDF.
 \newcommand{\gaysach}[3]{%
