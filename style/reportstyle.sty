@@ -139,11 +139,14 @@
   #4
   \vfill{\fontsize{14}{19}\selectfont\bc@get{noinam}\par}}
 % Khối chữ ký trên bìa lót (mẫu bìa lót của trường)
+\newcommand{\nguoihuongdan}[1]{\bc@set{nhd}{#1}}   % tên in dưới chỗ ký "Người hướng dẫn" trên bìa lót
+\nguoihuongdan{}
 \newcommand{\bc@kyduyet}{\vspace{0.5cm}{\fontsize{13}{17}\selectfont
   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cc}
     \textbf{Chủ tịch Hội đồng ký duyệt} & \textbf{Người hướng dẫn} \\
-    \textit{(Ký và ghi rõ họ và tên)} & \textit{(Ký và ghi rõ họ và tên)}
-  \end{tabular*}\par}\vspace{1.8cm}}
+    \textit{(Ký và ghi rõ họ và tên)} & \textit{(Ký và ghi rõ họ và tên)} \\[1.5cm]
+    & \textbf{\bc@get{nhd}}
+  \end{tabular*}\par}\vspace{0.3cm}}
 
 % Bìa phụ (bìa lót) theo mẫu 2.7: nền trắng, khung viền, chữ đen
 \newcommand{\phubia}{%
