@@ -224,15 +224,12 @@
   \bc@noidungxanh{logo-huit-vang}{\coverfont\bfseries}
   \end{titlepage}\restoregeometry}
 
-% Bìa lót theo mẫu 2.7 (cùng nội dung bìa chính): nền trắng, chữ đen Times, logo màu, khung hoa văn của bìa chính
+% Bìa lót theo mẫu 2.7 (cùng nội dung bìa chính): nền trắng, chữ đen Times, logo màu, khung giống tờ phụ bìa (\phubia)
 \newcommand{\bialot}{%
   \begin{titlepage}
-  \newgeometry{top=1.9cm, bottom=2.4cm, left=2.8cm, right=2.8cm}
-  \begin{tikzpicture}[remember picture, overlay]
-    \node[inner sep=0] at (current page.center)
-      {\includegraphics[width=\paperwidth, height=\paperheight]{bia-khung-vang}};
-  \end{tikzpicture}%
-  \renewcommand{\bc@dongduoi}{\vspace{0.5cm}{\fontsize{14}{20}\selectfont\mdseries
+  \newgeometry{top=2.1cm, bottom=2.3cm, left=3.3cm, right=2.6cm}
+  \bc@khungtrang
+  \renewcommand{\bc@dongduoi}{\vspace{0.9cm}{\fontsize{14}{22}\selectfont\mdseries
     \begin{tabular}{@{}l@{}}\bc@get{thongtin}\end{tabular}\par}}%
   \bc@noidungxanh[black]{logo-huit-emblem}{\rmfamily\bfseries}
   \end{titlepage}\restoregeometry}
