@@ -277,6 +277,15 @@
       \draw[black!50, line width=0.3pt] ([yshift=\y]current page.east) -- ++(-0.8cm,0);}
   \end{tikzpicture}
   \clearpage}
+% Đặt bảng/hình: bảng cao vẫn nằm đầu trang, phần chữ tiếp theo chảy xuống bên dưới (không đẩy bảng
+% sang một trang riêng rồi căn giữa dọc); trang chỉ có hình/bảng thì bắt đầu từ trên.
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.9}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}
+\setlength{\@fptop}{0pt}\setlength{\@fpsep}{12pt plus 2fil}\setlength{\@fpbot}{0pt plus 1fil}
+
 % Trang có tiêu đề không đánh số chương nhưng vào mục lục
 \newcommand{\trangdau}[1]{\addchap{#1}}
 
