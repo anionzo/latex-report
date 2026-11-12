@@ -57,7 +57,7 @@
 \RedeclareSectionCommand[beforeskip=-10pt, afterskip=4pt]{subsection}
 \renewcommand*{\chapterformat}{\MakeUppercase{\chapapp}~\thechapter}
 \renewcommand*{\chapterlinesformat}[3]{%
-  \centering\Ifstr{#2}{}{}{#2\par\nobreak\vspace{6pt}}\MakeUppercase{#3}\par}
+  \centering\Ifstr{#2}{}{}{#2.~}\MakeUppercase{#3}\par} % "CHƯƠNG 2. TỔNG QUAN" trên một dòng
 \renewcommand*{\sectionformat}{\thesection.\enskip}
 \renewcommand*{\subsectionformat}{\thesubsection.\enskip}
 \renewcommand*{\subsubsectionformat}{\thesubsubsection.\enskip}
@@ -124,19 +124,28 @@
 % Nội dung bìa theo mẫu 2.7 của bmths-43 (bìa chính và bìa phụ của đề án): Times, chữ đen,
 % logo màu; thứ tự: bộ, trường, logo, họ tên học viên, tên đề tài, loại (ĐỀ ÁN THẠC SĨ), ngành và mã số, nơi và năm.
 % #1 = màu chữ, #2 = logo, #3 = phông
-\newcommand{\bc@noidung}[3]{%
+\newcommand{\bc@noidung}[4]{% #4 = khối chữ ký (bìa lót) hoặc rỗng
   #3\color{#1}\singlespacing\centering
   {\fontsize{14}{19}\selectfont\bc@get{boquan}\par\textbf{\bc@get{truong}}\par\Ifstr{\bc@get{khoa}}{}{}{\textbf{\bc@get{khoa}}\par}}
   \vspace{2pt}\rule{4.5cm}{0.6pt}\par
-  \vspace{0.8cm}\includegraphics[width=3.2cm]{#2}\par
-  \vspace{1.3cm}{\fontsize{14}{19}\selectfont\bfseries\MakeUppercase{\bc@get{tacgia}}\par}
-  \vspace{1.8cm}{\fontsize{18}{26}\selectfont\bfseries\MakeUppercase{\bc@get{detai}}\par}
-  \vspace{2cm}{\fontsize{14}{19}\selectfont\MakeUppercase{\bc@get{loaibaocao}}\par}
-  \vspace{4pt}{\fontsize{13}{18}\selectfont\bc@get{thongtin}\par}
+  \vspace{0.7cm}\includegraphics[width=3cm]{#2}\par
+  \vspace{1.1cm}{\fontsize{14}{19}\selectfont\bfseries\MakeUppercase{\bc@get{tacgia}}\par}
+  \vspace{1.1cm}{\fontsize{20}{26}\selectfont\bfseries\MakeUppercase{\bc@get{loaibaocao}}\par}
+  \vspace{1cm}{\fontsize{15}{20}\selectfont\bfseries TÊN ĐỀ TÀI:\par
+    \vspace{6pt}\fontsize{15}{21}\selectfont\MakeUppercase{\bc@get{detai}}\par}
+  \vspace{0.9cm}{\fontsize{13}{20}\selectfont
+    \begin{minipage}{0.78\linewidth}\raggedright\bc@get{thongtin}\end{minipage}\par}
+  #4
   \vfill{\fontsize{14}{19}\selectfont\bc@get{noinam}\par}}
+% Khối chữ ký trên bìa lót (mẫu bìa lót của trường)
+\newcommand{\bc@kyduyet}{\vspace{0.5cm}{\fontsize{13}{17}\selectfont
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cc}
+    \textbf{Chủ tịch Hội đồng ký duyệt} & \textbf{Người hướng dẫn} \\
+    \textit{(Ký và ghi rõ họ và tên)} & \textit{(Ký và ghi rõ họ và tên)}
+  \end{tabular*}\par}\vspace{1.8cm}}
 
-% Bìa chính: nền trắng, khung viền, chữ đen như mẫu của trường (bản in bìa cứng chữ nhũ do tiệm in làm)
-\newcommand{\biachinh}{%
+% Bìa phụ (bìa lót) theo mẫu 2.7: nền trắng, khung viền, chữ đen
+\newcommand{\phubia}{%
   \begin{titlepage}
   \newgeometry{top=3cm, bottom=2.8cm, left=3.3cm, right=2.6cm}
   \begin{tikzpicture}[remember picture, overlay]
@@ -145,18 +154,18 @@
     \draw[line width=0.5pt] ([xshift=2.75cm, yshift=2.15cm]current page.south west)
       rectangle ([xshift=-1.95cm, yshift=-2.15cm]current page.north east);
   \end{tikzpicture}%
-  \bc@noidung{black}{logo-huit-emblem}{\rmfamily}
+  \bc@noidung{black}{logo-huit-emblem}{\rmfamily}{\bc@kyduyet}
   \end{titlepage}\restoregeometry}
 
-% Bìa phụ (bìa lót): cùng nội dung, không khung
-\newcommand{\phubia}{%
+% Bìa phụ không khung (nếu cần)
+\newcommand{\phubiakhongkhung}{%
   \begin{titlepage}
   \newgeometry{top=3cm, bottom=2.8cm, left=3.3cm, right=2.6cm}
-  \bc@noidung{black}{logo-huit-emblem}{\rmfamily}
+  \bc@noidung{black}{logo-huit-emblem}{\rmfamily}{\bc@kyduyet}
   \end{titlepage}\restoregeometry}
 
-% Bìa trang trí (xem trước bìa cứng): nền xanh HUIT, khung hoa văn và chữ vàng. Không dùng để nộp.
-\newcommand{\biatrangtri}{%
+% Bìa chính: bìa cứng chữ nhũ, nền xanh HUIT, khung hoa văn và chữ vàng (nội dung theo mẫu 2.7)
+\newcommand{\biachinh}{%
   \begin{titlepage}
   \newgeometry{top=3.2cm, bottom=3cm, left=2.8cm, right=2.8cm}
   \begin{tikzpicture}[remember picture, overlay]
@@ -164,9 +173,22 @@
     \node[inner sep=0] at (current page.center)
       {\includegraphics[width=\paperwidth, height=\paperheight]{bia-khung-vang}};
   \end{tikzpicture}%
-  \bc@noidung{covergold}{logo-huit-vang}{\coverfont\bfseries}
+  \bc@noidung{covergold}{logo-huit-vang}{\coverfont\bfseries}{}
   \end{titlepage}\restoregeometry}
 
+% Gáy sách (mẫu 2.7 bmths-43, cột chữ dọc bên trái bìa): họ tên tác giả, ĐỀ ÁN THẠC SĨ (ngành), năm.
+% #1 = ngành, #2 = năm, #3 = bề rộng gáy. Dùng trong bia-in.tex cho tiệm in, không đưa vào bản nộp PDF.
+\newcommand{\gaysach}[3]{%
+  \begin{titlepage}
+  \begin{tikzpicture}[remember picture, overlay, every node/.style={font=\coverfont\bfseries\fontsize{12}{14}\selectfont, text=covergold}]
+    \fill[coverbg] ([xshift=-#3/2]current page.north) rectangle ([xshift=#3/2]current page.south);
+    \draw[covergold, line width=0.8pt] ([xshift=-#3/2+1.5mm, yshift=-1.5cm]current page.north)
+      rectangle ([xshift=#3/2-1.5mm, yshift=1.5cm]current page.south);
+    \node[rotate=-90, anchor=west] at ([yshift=-2.5cm]current page.north) {\MakeUppercase{\bc@get{tacgia}}};
+    \node[rotate=-90] at (current page.center) {\MakeUppercase{\bc@get{loaibaocao}} (\MakeUppercase{#1})};
+    \node[rotate=-90, anchor=east] at ([yshift=2.5cm]current page.south) {NĂM #2};
+  \end{tikzpicture}
+  \end{titlepage}}
 % Trang có tiêu đề không đánh số chương nhưng vào mục lục
 \newcommand{\trangdau}[1]{\addchap{#1}}
 
