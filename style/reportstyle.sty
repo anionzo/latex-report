@@ -121,21 +121,42 @@
 \truong{TRƯỜNG ĐẠI HỌC CÔNG THƯƠNG\\THÀNH PHỐ HỒ CHÍ MINH}
 \khoa{}
 
-% Nội dung bìa dùng chung cho bìa chính (#1 = màu chữ) và phụ bìa
-\newcommand{\bc@noidung}[2]{%
-  \coverfont\bfseries\color{#1}\singlespacing\centering
-  {\fontsize{14}{18}\selectfont\bc@get{boquan}\par\bc@get{truong}\par\Ifstr{\bc@get{khoa}}{}{}{\bc@get{khoa}\par}}
-  \vspace{4pt}{\fontsize{14}{18}\selectfont **********\par}
-  \vspace{0.9cm}\includegraphics[width=3.4cm]{#2}\par
-  \vspace{1.1cm}{\fontsize{16}{21}\selectfont\MakeUppercase{\bc@get{tacgia}}\par}
-  \vspace{1.6cm}{\fontsize{20}{27}\selectfont\MakeUppercase{\bc@get{detai}}\par}
-  \vspace{1.6cm}{\fontsize{16}{21}\selectfont\MakeUppercase{\bc@get{loaibaocao}}\par}
-  \vspace{1cm}{\fontsize{14}{20}\selectfont
-    \begin{minipage}{0.62\linewidth}\raggedright\bc@get{thongtin}\end{minipage}\par}
-  \vfill{\fontsize{14}{18}\selectfont\bc@get{noinam}\par}}
+% Nội dung bìa theo mẫu 2.7 của bmths-43 (bìa chính và bìa phụ của đề án): Times, chữ đen,
+% logo màu; thứ tự: bộ, trường, logo, họ tên học viên, tên đề tài, loại (ĐỀ ÁN THẠC SĨ), ngành và mã số, nơi và năm.
+% #1 = màu chữ, #2 = logo, #3 = phông
+\newcommand{\bc@noidung}[3]{%
+  #3\color{#1}\singlespacing\centering
+  {\fontsize{14}{19}\selectfont\bc@get{boquan}\par\textbf{\bc@get{truong}}\par\Ifstr{\bc@get{khoa}}{}{}{\textbf{\bc@get{khoa}}\par}}
+  \vspace{2pt}\rule{4.5cm}{0.6pt}\par
+  \vspace{0.8cm}\includegraphics[width=3.2cm]{#2}\par
+  \vspace{1.3cm}{\fontsize{14}{19}\selectfont\bfseries\MakeUppercase{\bc@get{tacgia}}\par}
+  \vspace{1.8cm}{\fontsize{18}{26}\selectfont\bfseries\MakeUppercase{\bc@get{detai}}\par}
+  \vspace{2cm}{\fontsize{14}{19}\selectfont\MakeUppercase{\bc@get{loaibaocao}}\par}
+  \vspace{4pt}{\fontsize{13}{18}\selectfont\bc@get{thongtin}\par}
+  \vfill{\fontsize{14}{19}\selectfont\bc@get{noinam}\par}}
 
-% Bìa chính: nền xanh HUIT, khung hoa văn vàng và chữ vàng theo mẫu của trường
+% Bìa chính: nền trắng, khung viền, chữ đen như mẫu của trường (bản in bìa cứng chữ nhũ do tiệm in làm)
 \newcommand{\biachinh}{%
+  \begin{titlepage}
+  \newgeometry{top=3cm, bottom=2.8cm, left=3.3cm, right=2.6cm}
+  \begin{tikzpicture}[remember picture, overlay]
+    \draw[line width=1.6pt] ([xshift=2.6cm, yshift=2cm]current page.south west)
+      rectangle ([xshift=-1.8cm, yshift=-2cm]current page.north east);
+    \draw[line width=0.5pt] ([xshift=2.75cm, yshift=2.15cm]current page.south west)
+      rectangle ([xshift=-1.95cm, yshift=-2.15cm]current page.north east);
+  \end{tikzpicture}%
+  \bc@noidung{black}{logo-huit-emblem}{\rmfamily}
+  \end{titlepage}\restoregeometry}
+
+% Bìa phụ (bìa lót): cùng nội dung, không khung
+\newcommand{\phubia}{%
+  \begin{titlepage}
+  \newgeometry{top=3cm, bottom=2.8cm, left=3.3cm, right=2.6cm}
+  \bc@noidung{black}{logo-huit-emblem}{\rmfamily}
+  \end{titlepage}\restoregeometry}
+
+% Bìa trang trí (xem trước bìa cứng): nền xanh HUIT, khung hoa văn và chữ vàng. Không dùng để nộp.
+\newcommand{\biatrangtri}{%
   \begin{titlepage}
   \newgeometry{top=3.2cm, bottom=3cm, left=2.8cm, right=2.8cm}
   \begin{tikzpicture}[remember picture, overlay]
@@ -143,14 +164,7 @@
     \node[inner sep=0] at (current page.center)
       {\includegraphics[width=\paperwidth, height=\paperheight]{bia-khung-vang}};
   \end{tikzpicture}%
-  \bc@noidung{covergold}{logo-huit-vang}
-  \end{titlepage}\restoregeometry}
-
-% Phụ bìa: cùng nội dung, nền trắng, chữ xanh HUIT, logo màu
-\newcommand{\phubia}{%
-  \begin{titlepage}
-  \newgeometry{top=3.2cm, bottom=3cm, left=2.8cm, right=2.8cm}
-  \bc@noidung{ink}{logo-huit-emblem}
+  \bc@noidung{covergold}{logo-huit-vang}{\coverfont\bfseries}
   \end{titlepage}\restoregeometry}
 
 % Trang có tiêu đề không đánh số chương nhưng vào mục lục
