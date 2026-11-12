@@ -118,7 +118,7 @@
 \newcommand{\thongtin}[1]{\bc@set{thongtin}{#1}}        % ngành, khoá, mssv, người hướng dẫn
 \newcommand{\noinam}[1]{\bc@set{noinam}{#1}}            % TP. HỒ CHÍ MINH – 2026
 \boquan{BỘ CÔNG THƯƠNG}
-\truong{TRƯỜNG ĐẠI HỌC CÔNG THƯƠNG\\THÀNH PHỐ HỒ CHÍ MINH}
+\truong{TRƯỜNG ĐẠI HỌC CÔNG THƯƠNG TP. HỒ CHÍ MINH}
 \khoa{}
 
 % Nội dung bìa theo mẫu 2.7 của bmths-43 (bìa chính và bìa phụ của đề án): Times, chữ đen,
@@ -126,12 +126,13 @@
 % #1 = màu chữ, #2 = logo, #3 = phông
 \newcommand{\bc@noidung}[4]{% #4 = khối chữ ký (bìa lót) hoặc rỗng
   #3\color{#1}\singlespacing\centering
+  \vspace*{-0.9cm}% kéo dòng BỘ CÔNG THƯƠNG sát khung
   {\fontsize{14}{19}\selectfont\bc@get{boquan}\par\textbf{\bc@get{truong}}\par\Ifstr{\bc@get{khoa}}{}{}{\textbf{\bc@get{khoa}}\par}}
   \vspace{2pt}\rule{4.5cm}{0.6pt}\par
-  \vspace{0.7cm}\includegraphics[width=3cm]{#2}\par
-  \vspace{1.1cm}{\fontsize{14}{19}\selectfont\bfseries\MakeUppercase{\bc@get{tacgia}}\par}
-  \vspace{1.1cm}{\fontsize{20}{26}\selectfont\bfseries\MakeUppercase{\bc@get{loaibaocao}}\par}
-  \vspace{1cm}{\fontsize{15}{20}\selectfont\bfseries TÊN ĐỀ TÀI:\par
+  \vspace{0.6cm}\includegraphics[width=3.9cm]{#2}\par
+  \vspace{0.8cm}{\fontsize{14}{19}\selectfont\bfseries\MakeUppercase{\bc@get{tacgia}}\par}
+  \vspace{0.55cm}{\fontsize{20}{26}\selectfont\bfseries\MakeUppercase{\bc@get{loaibaocao}}\par}
+  \vspace{0.55cm}{\fontsize{15}{20}\selectfont\bfseries TÊN ĐỀ TÀI:\par
     \vspace{6pt}\fontsize{15}{21}\selectfont\MakeUppercase{\bc@get{detai}}\par}
   \vspace{0.9cm}{\fontsize{13}{20}\selectfont
     \begin{minipage}{0.78\linewidth}\raggedright\bc@get{thongtin}\end{minipage}\par}
@@ -147,12 +148,12 @@
 % Bìa phụ (bìa lót) theo mẫu 2.7: nền trắng, khung viền, chữ đen
 \newcommand{\phubia}{%
   \begin{titlepage}
-  \newgeometry{top=3cm, bottom=2.8cm, left=3.3cm, right=2.6cm}
+  \newgeometry{top=2.1cm, bottom=2.3cm, left=3.3cm, right=2.6cm}
   \begin{tikzpicture}[remember picture, overlay]
-    \draw[line width=1.6pt] ([xshift=2.6cm, yshift=2cm]current page.south west)
-      rectangle ([xshift=-1.8cm, yshift=-2cm]current page.north east);
-    \draw[line width=0.5pt] ([xshift=2.75cm, yshift=2.15cm]current page.south west)
-      rectangle ([xshift=-1.95cm, yshift=-2.15cm]current page.north east);
+    \draw[line width=1.6pt] ([xshift=2.6cm, yshift=1.5cm]current page.south west)
+      rectangle ([xshift=-1.8cm, yshift=-1.5cm]current page.north east);
+    \draw[line width=0.5pt] ([xshift=2.75cm, yshift=1.65cm]current page.south west)
+      rectangle ([xshift=-1.95cm, yshift=-1.65cm]current page.north east);
   \end{tikzpicture}%
   \bc@noidung{black}{logo-huit-emblem}{\rmfamily}{\bc@kyduyet}
   \end{titlepage}\restoregeometry}
@@ -160,14 +161,14 @@
 % Bìa phụ không khung (nếu cần)
 \newcommand{\phubiakhongkhung}{%
   \begin{titlepage}
-  \newgeometry{top=3cm, bottom=2.8cm, left=3.3cm, right=2.6cm}
+  \newgeometry{top=2.1cm, bottom=2.3cm, left=3.3cm, right=2.6cm}
   \bc@noidung{black}{logo-huit-emblem}{\rmfamily}{\bc@kyduyet}
   \end{titlepage}\restoregeometry}
 
 % Bìa chính: bìa cứng chữ nhũ, nền xanh HUIT, khung hoa văn và chữ vàng (nội dung theo mẫu 2.7)
 \newcommand{\biachinh}{%
   \begin{titlepage}
-  \newgeometry{top=3.2cm, bottom=3cm, left=2.8cm, right=2.8cm}
+  \newgeometry{top=1.9cm, bottom=2.4cm, left=2.8cm, right=2.8cm}
   \begin{tikzpicture}[remember picture, overlay]
     \fill[coverbg] (current page.south west) rectangle (current page.north east);
     \node[inner sep=0] at (current page.center)
