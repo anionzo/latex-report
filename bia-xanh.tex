@@ -1,0 +1,16 @@
+% Bìa xanh (bìa cứng) cho tiệm in, tách khỏi main.tex:
+%   trang 1: bìa chính (nền xanh, chữ và khung vàng), không có cột gáy;
+%   trang 2: gáy sách nằm ngang (A4 ngang), in rồi cắt dán vào gáy.
+% Build: latexmk -silent -outdir=build bia-xanh.tex  -> build\bia-xanh.pdf
+\documentclass[fontsize=13pt, oneside]{scrreprt}
+\usepackage{reportstyle}
+\khoa{}
+\tacgia{Nguyễn Văn An}
+\detai{Tên đề tài viết ở đây, có thể dài hai đến ba dòng}   % dùng \\ để ngắt dòng theo cụm từ
+\loaibaocao{ĐỀ ÁN THẠC SĨ}
+\noinam{THÀNH PHỐ HỒ CHÍ MINH, NĂM 2026}
+\nganhmaso{Ngành: Công nghệ thông tin; Mã số: 8480201}   % dòng dưới ĐỀ ÁN THẠC SĨ
+\begin{document}
+\biachinh
+\gaysachngang{Công nghệ thông tin}{2026}{2cm}   % bề rộng gáy: hỏi tiệm in theo số trang thực tế
+\end{document}

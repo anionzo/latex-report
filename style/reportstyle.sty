@@ -257,6 +257,26 @@
     \node[rotate=-90, anchor=east] at ([yshift=2.5cm]current page.south) {NĂM #2};
   \end{tikzpicture}
   \end{titlepage}}
+% Gáy sách nằm ngang: trang A4 ngang, một dải xanh dài bằng chiều cao sách (29,7 cm), chữ vàng chạy ngang.
+% Tiệm in cắt dải này dán vào gáy. #1 = ngành, #2 = năm, #3 = bề rộng gáy (theo độ dày sách).
+\newcommand{\gaysachngang}[3]{%
+  \clearpage
+  \setlength{\paperwidth}{297mm}\setlength{\paperheight}{210mm}%
+  \setlength{\pdfpagewidth}{\paperwidth}\setlength{\pdfpageheight}{\paperheight}%
+  \thispagestyle{empty}\null
+  \begin{tikzpicture}[remember picture, overlay, every node/.style={font=\coverfont\bfseries\fontsize{12}{14}\selectfont, text=covergold}]
+    \fill[coverbg] ([yshift=#3/2]current page.west) rectangle ([yshift=-#3/2]current page.east);
+    \draw[covergold, line width=0.8pt] ([xshift=1.5cm, yshift=#3/2-1.5mm]current page.west)
+      rectangle ([xshift=-1.5cm, yshift=-#3/2+1.5mm]current page.east);
+    \node[anchor=west] at ([xshift=2.5cm]current page.west) {\MakeUppercase{\bc@get{tacgia}}};
+    \node at (current page.center) {\MakeUppercase{\bc@get{loaibaocao}} (\MakeUppercase{#1})};
+    \node[anchor=east] at ([xshift=-2.5cm]current page.east) {NĂM #2};
+    % dấu cắt ở hai mép dải
+    \foreach \y in {#3/2,-#3/2} {
+      \draw[black!50, line width=0.3pt] ([yshift=\y]current page.west) -- ++(0.8cm,0);
+      \draw[black!50, line width=0.3pt] ([yshift=\y]current page.east) -- ++(-0.8cm,0);}
+  \end{tikzpicture}
+  \clearpage}
 % Trang có tiêu đề không đánh số chương nhưng vào mục lục
 \newcommand{\trangdau}[1]{\addchap{#1}}
 
