@@ -177,13 +177,26 @@
   \end{titlepage}\restoregeometry}
 
 % Bìa chính: bìa cứng chữ nhũ, nền xanh HUIT, khung hoa văn và chữ vàng (nội dung theo mẫu 2.7)
+% Cột gáy ở mép trái bìa chính (mẫu 2.7): họ tên, ĐỀ ÁN THẠC SĨ (ngành), NĂM; chữ chạy dọc.
+\newcommand{\gaybia}[2]{\bc@set{gaynganh}{#1}\bc@set{gaynam}{#2}}   % \gaybia{Công nghệ thông tin}{2026}
+\gaybia{}{}
 \newcommand{\biachinh}{%
   \begin{titlepage}
-  \newgeometry{top=1.9cm, bottom=2.4cm, left=2.8cm, right=2.8cm}
+  \Ifstr{\bc@get{gaynam}}{}%
+    {\newgeometry{top=1.9cm, bottom=2.4cm, left=2.8cm, right=2.8cm}}%
+    {\newgeometry{top=1.9cm, bottom=2.4cm, left=4.1cm, right=2.4cm}}%
   \begin{tikzpicture}[remember picture, overlay]
     \fill[coverbg] (current page.south west) rectangle (current page.north east);
     \node[inner sep=0] at (current page.center)
       {\includegraphics[width=\paperwidth, height=\paperheight]{bia-khung-vang}};
+    \Ifstr{\bc@get{gaynam}}{}{}{%
+      \draw[covergold, line width=0.8pt] ([xshift=3.2cm, yshift=-1.6cm]current page.north west)
+        -- ([xshift=3.2cm, yshift=1.6cm]current page.south west);
+      \begin{scope}[every node/.style={rotate=-90, text=covergold, font=\coverfont\bfseries\fontsize{12}{14}\selectfont}]
+        \node[anchor=west] at ([xshift=2.35cm, yshift=-2.4cm]current page.north west) {\MakeUppercase{\bc@get{tacgia}}};
+        \node at ([xshift=2.35cm]current page.west) {\MakeUppercase{\bc@get{loaibaocao}} (\MakeUppercase{\bc@get{gaynganh}})};
+        \node[anchor=east] at ([xshift=2.35cm, yshift=2.4cm]current page.south west) {NĂM \bc@get{gaynam}};
+      \end{scope}}
   \end{tikzpicture}%
   \bc@noidung{covergold}{logo-huit-vang}{\coverfont\bfseries}{}
   \end{titlepage}\restoregeometry}
