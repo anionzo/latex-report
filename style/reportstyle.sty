@@ -83,7 +83,7 @@
 \RequirePackage{array}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}} % cột chữ căn trái, không giãn khoảng
 \RequirePackage{tikz}
-\usetikzlibrary{positioning, arrows.meta, calc}
+\usetikzlibrary{positioning, arrows.meta, calc, shapes.geometric, shapes.multipart, fit, backgrounds, shadows}
 \setkomafont{caption}{\normalfont\fontsize{12}{15}\selectfont}
 \setkomafont{captionlabel}{\bfseries}
 \renewcommand*{\captionformat}{.\enskip}
@@ -277,6 +277,34 @@
       \draw[black!50, line width=0.3pt] ([yshift=\y]current page.east) -- ++(-0.8cm,0);}
   \end{tikzpicture}
   \clearpage}
+% ---------- Bảng màu và kiểu chung cho hình vẽ (tươi sáng, đồng bộ toàn đề án) ----------
+\definecolor{hxanh}{HTML}{2F80ED}   % xanh dương: người dùng, cổng vào, luồng chính
+\definecolor{hngoc}{HTML}{00B8A9}   % xanh ngọc: worker, truy xuất
+\definecolor{hcam}{HTML}{FF9F1C}    % cam: hàng đợi, bất đồng bộ, sự kiện
+\definecolor{hhong}{HTML}{F25F7A}   % hồng đỏ: mô hình, LLM, cảnh báo
+\definecolor{htim}{HTML}{8E6CEF}    % tím: điều phối, định tuyến
+\definecolor{hla}{HTML}{3CC47C}     % xanh lá: lưu trữ, dữ liệu, kết quả đạt
+\definecolor{hvang}{HTML}{FFC93C}   % vàng: ghi chú, nhấn
+\definecolor{hxam}{HTML}{5B6575}    % chữ phụ, mũi tên
+\tikzset{
+  hop/.style={draw=#1, fill=#1!12, rounded corners=4pt, line width=0.9pt, align=center,
+    font=\small, inner sep=5pt, minimum height=0.9cm, text=black},
+  hop/.default=hxanh,
+  hopdam/.style={draw=#1, fill=#1, rounded corners=4pt, line width=0.9pt, align=center,
+    font=\small\bfseries, text=white, inner sep=5pt, minimum height=0.9cm},
+  hopdam/.default=hxanh,
+  vung/.style={draw=#1, fill=#1!5, rounded corners=8pt, line width=0.8pt, dashed, inner sep=8pt},
+  vung/.default=hxam,
+  nhan/.style={font=\footnotesize\itshape, text=hxam, align=center},
+  mui/.style={-{Stealth[length=2.6mm]}, line width=0.9pt, draw=#1},
+  mui/.default=hxam,
+  muidut/.style={-{Stealth[length=2.6mm]}, line width=0.9pt, draw=#1, dashed},
+  muidut/.default=hxam,
+  csdl/.style={cylinder, shape border rotate=90, aspect=0.22, draw=#1, fill=#1!15,
+    line width=0.9pt, align=center, font=\small, minimum height=1.1cm, minimum width=1.6cm},
+  csdl/.default=hla,
+}
+
 % Đặt bảng/hình: bảng cao vẫn nằm đầu trang, phần chữ tiếp theo chảy xuống bên dưới (không đẩy bảng
 % sang một trang riêng rồi căn giữa dọc); trang chỉ có hình/bảng thì bắt đầu từ trên.
 \renewcommand{\topfraction}{0.95}
