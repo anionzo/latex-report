@@ -81,7 +81,7 @@
 \RequirePackage{array}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}} % cột chữ căn trái, không giãn khoảng
 \RequirePackage{tikz}
-\usetikzlibrary{positioning, arrows.meta}
+\usetikzlibrary{positioning, arrows.meta, calc}
 \setkomafont{caption}{\normalfont\fontsize{12}{15}\selectfont}
 \setkomafont{captionlabel}{\bfseries}
 \renewcommand*{\captionformat}{.\enskip}
@@ -150,10 +150,17 @@
   \begin{titlepage}
   \newgeometry{top=2.1cm, bottom=2.3cm, left=3.3cm, right=2.6cm}
   \begin{tikzpicture}[remember picture, overlay]
-    \draw[line width=1.6pt] ([xshift=2.6cm, yshift=1.5cm]current page.south west)
-      rectangle ([xshift=-1.8cm, yshift=-1.5cm]current page.north east);
-    \draw[line width=0.5pt] ([xshift=2.75cm, yshift=1.65cm]current page.south west)
-      rectangle ([xshift=-1.95cm, yshift=-1.65cm]current page.north east);
+    % viền đôi xanh HUIT: nét đậm ngoài, nét mảnh trong, hoa văn hình thoi ở bốn góc và giữa cạnh
+    \coordinate (A) at ([xshift=2.6cm, yshift=1.5cm]current page.south west);
+    \coordinate (B) at ([xshift=-1.8cm, yshift=-1.5cm]current page.north east);
+    \draw[ink, line width=2.4pt] (A) rectangle (B);
+    \draw[ink, line width=0.6pt] ([shift={(3.5mm,3.5mm)}]A) rectangle ([shift={(-3.5mm,-3.5mm)}]B);
+    \foreach \p in {(A), (B), (A|-B), (B|-A)} {
+      \fill[white] \p ++(-4.2mm,0) -- ++(4.2mm,4.2mm) -- ++(4.2mm,-4.2mm) -- ++(-4.2mm,-4.2mm) -- cycle;
+      \draw[ink, line width=1pt, fill=white] \p ++(-3.4mm,0) -- ++(3.4mm,3.4mm) -- ++(3.4mm,-3.4mm) -- ++(-3.4mm,-3.4mm) -- cycle;
+      \fill[accent] \p ++(-1.6mm,0) -- ++(1.6mm,1.6mm) -- ++(1.6mm,-1.6mm) -- ++(-1.6mm,-1.6mm) -- cycle;}
+    \foreach \p in {($(A)!0.5!(A|-B)$), ($(B)!0.5!(B|-A)$), ($(A)!0.5!(B|-A)$), ($(B)!0.5!(A|-B)$)} {
+      \draw[ink, line width=0.8pt, fill=white] \p ++(-2.2mm,0) -- ++(2.2mm,2.2mm) -- ++(2.2mm,-2.2mm) -- ++(-2.2mm,-2.2mm) -- cycle;}
   \end{tikzpicture}%
   \bc@noidung{black}{logo-huit-emblem}{\rmfamily}{\bc@kyduyet}
   \end{titlepage}\restoregeometry}
