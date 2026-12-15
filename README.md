@@ -14,6 +14,8 @@ Mẫu **báo cáo / khoá luận / đề án thạc sĩ** theo hướng dẫn HU
 
 Bìa xanh (bìa cứng) và gáy sách nằm ngang nằm riêng trong `bia-xanh.tex` (`latexmk -outdir=build bia-xanh.tex`), gửi tiệm in.
 
+Bản xem trước đã build sẵn: [`preview/main.pdf`](preview/main.pdf) — 21 trang, cập nhật sau mỗi lần đổi mẫu.
+
 Thứ tự trang trong main.tex: bìa lót, phụ bìa, trang hội đồng, nhiệm vụ, lời cảm ơn, tóm tắt + abstract, lời cam đoan, mục lục,
 danh mục viết tắt / hình / bảng, Mở đầu, các chương, Kết luận và kiến nghị, công trình công bố, tài liệu tham khảo, phụ lục.
 Báo cáo thường (không phải đề án): bỏ `\input` trang hội đồng và nhiệm vụ trong `main.tex`, đổi `\loaibaocao`, điền `\khoa`.
