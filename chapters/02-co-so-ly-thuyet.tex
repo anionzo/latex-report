@@ -11,21 +11,24 @@ trong đó $n$ là số mẫu, $f_\theta$ là mô hình với tham số $\theta$
 
 \section{Phương pháp nghiên cứu}
 Quy trình thực hiện được trình bày ở Hình~\ref{fig:quy-trinh}. Đầu đề hình ghi phía dưới hình.
+Hình vẽ bằng TikZ đặt ở \texttt{figures/tikz/}, mỗi hình một file chỉ chứa \texttt{tikzpicture},
+xem hướng dẫn trong \texttt{figures/tikz/HUONG-DAN.md}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
-  \begin{tikzpicture}[node distance=0.8cm,
-      box/.style={rectangle, draw=black, line width=0.6pt, minimum width=2.4cm,
-        minimum height=0.9cm, align=center, font=\small},
-      arr/.style={-{Stealth[length=5pt]}, line width=0.6pt}]
-    \node[box] (a) {Thu thập\\dữ liệu};
-    \node[box, right=of a] (b) {Tiền\\xử lý};
-    \node[box, right=of b] (c) {Xây dựng\\mô hình};
-    \node[box, right=of c] (d) {Đánh giá};
-    \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
-  \end{tikzpicture}
+  \input{figures/tikz/fig-quy-trinh}
   \caption{Quy trình thực hiện đề tài}
   \label{fig:quy-trinh}
+\end{figure}
+
+Hình~\ref{fig:kien-truc} minh hoạ sơ đồ kiến trúc phân tầng với kiểu \texttt{vung}, \texttt{hop}
+và \texttt{muihai} có sẵn trong \texttt{style/reportstyle.sty}.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/tikz/fig-kien-truc}
+  \caption{Kiến trúc tổng thể của hệ thống}
+  \label{fig:kien-truc}
 \end{figure}
 
 Mã nguồn minh hoạ:

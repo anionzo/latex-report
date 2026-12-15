@@ -1,0 +1,19 @@
+% Biểu đồ cột hai chuỗi với kiểu bieudo chung (trục trái/dưới, lưới ngang, số kiểu Việt).
+\begin{tikzpicture}
+\begin{axis}[bieudo,
+    ybar, bar width=0.4cm,
+    ymin=0, ymax=100,
+    ylabel={Độ chính xác (\%)},
+    symbolic x coords={Mô hình A, Mô hình B, Mô hình đề xuất},
+    xtick=data,
+    x tick label style={align=center},
+    enlarge x limits=0.3,
+    legend style={at={(0.5,1.02)}, anchor=south},
+  ]
+  % Số liệu đã có trong bảng nên không in nhãn trên cột (nhãn hai chuỗi sẽ chồng lên nhau)
+  \addplot+[ybar, draw=none, fill=hxanh!70, area legend] coordinates {({Mô hình A},86.4) ({Mô hình B},90.1) ({Mô hình đề xuất},93.8)};
+  \addlegendentry{Tập kiểm thử 1}
+  \addplot+[ybar, draw=none, fill=hcam!70, area legend] coordinates {({Mô hình A},84.2) ({Mô hình B},89.5) ({Mô hình đề xuất},92.6)};
+  \addlegendentry{Tập kiểm thử 2}
+\end{axis}
+\end{tikzpicture}

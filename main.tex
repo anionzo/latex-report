@@ -3,7 +3,23 @@
 % lề 3 / 3 / 3.5 / 2 cm, số trang giữa phía trên, IEEE theo thứ tự trích dẫn.
 \documentclass[fontsize=13pt, oneside, open=any, numbers=noenddot, listof=totoc, DIV=12]{scrreprt} % lề thật do geometry đặt
 \usepackage{reportstyle}
+\usepackage{tabularx}
 \addbibresource{refs.bib}
+\DefineBibliographyStrings{vietnamese}{   % biblatex-ieee chỉ khai báo cho english; ánh xạ vietnamese->english nên phải lặp lại
+  artno       = Art\adddot\addspace no\adddot,
+  chapter     = ch\adddot,
+  editor      = Ed\adddot,
+  editors     = Eds\adddot,
+  techreport  = Tech\adddot\addspace Rep\adddot,
+  url         = [Online]\adddot\addspace Available,
+  urlseen     = Accessed\addcolon
+}
+\DefineBibliographyExtras{vietnamese}{\uspunctuation}   % IEEE: dấu phẩy nằm trong ngoặc kép ("Title,")
+% biblatex-ieee tự ngăn nhóm 3 chữ số trong số trang (13 782); bỏ để in 13782--13810
+\DeclareFieldFormat{pages}{\mkpageprefix[bookpagination]{#1}}
+\urlstyle{same}% URL in cùng font Times với thân bài, không dùng font máy đánh chữ
+\appto{\bibsetup}{\emergencystretch=3em\raggedright}% căn trái, cho giãn thêm để dòng có URL dài không tràn lề
+\setcounter{biburlnumpenalty}{100}\setcounter{biburlucpenalty}{100}\setcounter{biburllcpenalty}{100}
 
 % ---------- Thông tin bìa ----------
 \khoa{}                                  % để trống với đề án; khoá luận ghi: KHOA CÔNG NGHỆ THÔNG TIN

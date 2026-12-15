@@ -22,4 +22,32 @@ Báo cáo thường (không phải đề án): bỏ `\input` trang hội đồng
 ```powershell
 .\setup-machine.ps1   # một lần mỗi máy
 .\build.ps1           # -> build\main.pdf
+.\build.ps1 -Watch    # build lại mỗi khi lưu
+.\build.ps1 -Clean    # xoá file tạm
 ```
+
+## Cấu trúc
+```
+main.tex              thông tin bìa + thứ tự các trang
+bia-xanh.tex          bìa cứng và gáy sách, build riêng để gửi tiệm in
+style/reportstyle.sty quy cách trường + bảng màu và kiểu chung cho hình vẽ
+frontmatter/          bìa lót, phụ bìa, hội đồng, nhiệm vụ, cảm ơn, tóm tắt, cam đoan, viết tắt, công trình
+chapters/             mở đầu, các chương, kết luận, phụ lục
+figures/tikz/         mỗi hình một file .tex chỉ chứa tikzpicture (xem HUONG-DAN.md)
+tools/ve-hinh.ps1     build thử một hình ra build-fig/<ten>/ kèm PNG để xem
+```
+
+## Hình vẽ
+Hình nên vẽ bằng TikZ/pgfplots để sửa được và in nét. Hướng dẫn chi tiết (kích thước, màu theo nghĩa, kiểu có sẵn,
+các lỗi hay gặp khi đặt tên vùng và biểu đồ) ở `figures/tikz/HUONG-DAN.md`.
+
+```powershell
+.\tools\ve-hinh.ps1 fig-quy-trinh   # -> build-fig\fig-quy-trinh\fig-quy-trinh-1.png
+```
+
+## Mở rộng
+- Thêm chương: tạo `chapters/0N-ten.tex` rồi thêm `\input{chapters/0N-ten}` vào `main.tex`.
+- Báo cáo thực tập / đồ án môn học: bỏ hai dòng `\input` trang hội đồng và nhiệm vụ, đổi `\loaibaocao`,
+  điền `\khoa` và `\nganhmaso` theo bìa tương ứng.
+- Tài liệu tham khảo: khai báo trong `refs.bib`, trích dẫn bằng `\cite{...}`; kiểu IEEE theo thứ tự trích dẫn.
+

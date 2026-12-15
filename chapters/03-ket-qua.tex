@@ -4,7 +4,7 @@
 Bảng~\ref{tab:ket-qua} tổng hợp kết quả. Đầu đề bảng ghi phía trên bảng; bảng lấy từ nguồn khác
 phải ghi nguồn.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \caption{So sánh kết quả các mô hình}
   \label{tab:ket-qua}
@@ -18,6 +18,16 @@ phải ghi nguồn.
     \bottomrule
   \end{tabular}
 \end{table}
+
+Hình~\ref{fig:bieu-do} thể hiện cùng số liệu dưới dạng biểu đồ cột vẽ bằng pgfplots với kiểu
+\texttt{bieudo} chung của mẫu.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/tikz/fig-bieu-do}
+  \caption{Độ chính xác của các mô hình trên hai tập kiểm thử}
+  \label{fig:bieu-do}
+\end{figure}
 
 \section{Bàn luận}
 Đối chiếu kết quả với các nghiên cứu ở Chương~\ref{ch:tong-quan} và với hàm mất

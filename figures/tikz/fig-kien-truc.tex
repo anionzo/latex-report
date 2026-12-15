@@ -1,0 +1,29 @@
+% Kiến trúc phân tầng: vùng nền nhạt, mũi tên hai chiều giữa các tầng.
+\begin{tikzpicture}[node distance=0.35cm and 0.6cm]
+  % Tầng trình bày
+  \node[hop=hxanh, minimum width=3.1cm] (web) {Ứng dụng web};
+  \node[hop=hxanh, minimum width=3.1cm, right=of web] (mobile) {Ứng dụng di động};
+  % Tầng xử lý
+  % Khoảng cách dọc phải chừa đủ một dòng cho tên vùng của tầng dưới
+  \node[hop=hngoc, minimum width=3.1cm, below=2.1cm of web] (api) {Máy chủ\\ứng dụng};
+  \node[hop=hngoc, minimum width=3.1cm, below=2.1cm of mobile] (xl) {Bộ xử lý\\nghiệp vụ};
+  % Tầng dữ liệu
+  \node[csdl=hla, minimum width=2.4cm, below=2.1cm of api] (db) {Cơ sở\\dữ liệu};
+  \node[hop=hla, minimum width=3.1cm, below=2.1cm of xl] (file) {Lưu trữ\\tệp};
+  % Mũi tên
+  \draw[muihai=hxam] (web) -- (api);
+  \draw[muihai=hxam] (mobile) -- (xl);
+  \draw[mui=hxam] (api) -- (xl);
+  \draw[muihai=hxam] (api) -- (db);
+  \draw[muihai=hxam] (xl) -- (file);
+  % Vùng tầng (nền): inner ysep rộng hơn để chừa một dòng cho tên vùng ở trên
+  \begin{scope}[on background layer]
+    \node[vung=hxanh, fit=(web) (mobile), inner ysep=15pt] (v1) {};
+    \node[vung=hngoc, fit=(api) (xl), inner ysep=15pt] (v2) {};
+    \node[vung=hla, fit=(db) (file), inner ysep=15pt] (v3) {};
+  \end{scope}
+  % Tên vùng neo vào giữa mép trên của vùng: chỗ trống giữa hai cột hộp, không đè lên mũi tên dọc
+  \node[tenvung=hxanh, anchor=north] at (v1.north) {Tầng trình bày};
+  \node[tenvung=hngoc, anchor=north] at (v2.north) {Tầng xử lý};
+  \node[tenvung=hla, anchor=north] at (v3.north) {Tầng dữ liệu};
+\end{tikzpicture}

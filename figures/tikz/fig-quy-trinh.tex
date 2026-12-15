@@ -1,0 +1,15 @@
+% Quy trình ngang có đánh số bước. Chỉ chứa tikzpicture; caption/label đặt ở chương.
+\begin{tikzpicture}[node distance=0.55cm]
+  \node[hop=hxanh, minimum width=2.5cm] (a) {Thu thập\\dữ liệu};
+  \node[hop=hxanh, minimum width=2.5cm, right=of a] (b) {Tiền\\xử lý};
+  \node[hop=hngoc, minimum width=2.5cm, right=of b] (c) {Xây dựng\\mô hình};
+  \node[hop=hla, minimum width=2.5cm, right=of c] (d) {Đánh giá};
+  \draw[mui] (a) -- (b);
+  \draw[mui] (b) -- (c);
+  \draw[mui] (c) -- (d);
+  \draw[muidut] (d.north) to[out=60, in=120] node[nhan, above, pos=0.5] {không đạt, hiệu chỉnh} (c.north);
+  \node[buoc=hxanh] at (a.north west) {1};
+  \node[buoc=hxanh] at (b.north west) {2};
+  \node[buoc=hngoc] at (c.north west) {3};
+  \node[buoc=hla] at (d.north west) {4};
+\end{tikzpicture}
